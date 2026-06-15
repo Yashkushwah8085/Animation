@@ -1,0 +1,186 @@
+<section class="min-h-screen bg-[#030712] text-white">
+  <div class="mx-auto max-w-7xl px-4 py-6">
+
+    <div
+      class="rounded-[24px] border border-white/10 bg-[#050816] p-5 md:p-7"
+    >
+      <!-- Header -->
+      <div class="mb-8 text-center">
+        <h1 class="text-3xl font-bold md:text-4xl">
+          Blog Detail
+        </h1>
+
+        <div
+          class="mt-2 flex items-center justify-center gap-2 text-sm text-white/40"
+        >
+          <a routerLink="/" class="hover:text-white">Home</a>
+          <span>›</span>
+          <a routerLink="/blog" class="hover:text-white">Blog</a>
+          <span>›</span>
+          <span class="text-white/70">
+            {{ blog?.title }}
+          </span>
+        </div>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-[1.45fr_0.55fr]">
+
+        <!-- LEFT CONTENT -->
+        <div>
+
+          <!-- Featured Image -->
+          <div class="overflow-hidden rounded-2xl border border-white/10">
+            <img
+              [src]="blog?.image"
+              [alt]="blog?.title"
+              class="h-[420px] w-full object-cover"
+            />
+          </div>
+
+          <!-- Meta -->
+          <div class="mt-5 flex items-center justify-between">
+            <span
+              class="rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-600 px-4 py-1 text-xs font-semibold"
+            >
+              {{ blog?.category }}
+            </span>
+
+            <span class="text-sm text-white/50">
+              {{ blog?.date }}
+            </span>
+          </div>
+
+          <!-- Title -->
+          <h2 class="mt-5 text-3xl font-bold">
+            {{ blog?.title }}
+          </h2>
+
+          <!-- Main Content -->
+          <p class="mt-4 leading-8 text-white/65">
+            {{ blog?.content }}
+          </p>
+
+          <!-- Extra Sections -->
+          <div class="mt-8 space-y-8">
+
+            <div>
+              <h3 class="mb-3 text-2xl font-bold">
+                1. Plan Your Story
+              </h3>
+
+              <p class="leading-8 text-white/65">
+                A strong story is the foundation of every great animation.
+                Spend time developing characters, environments and emotions
+                before production.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="mb-3 text-2xl font-bold">
+                2. Focus on Timing
+              </h3>
+
+              <p class="leading-8 text-white/65">
+                Proper timing creates believable movement and helps
+                communicate emotions effectively.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="mb-3 text-2xl font-bold">
+                3. Polish Every Frame
+              </h3>
+
+              <p class="leading-8 text-white/65">
+                Small refinements can significantly improve the
+                overall quality of an animation project.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="space-y-5">
+
+          <!-- Search -->
+          <div
+            class="rounded-2xl border border-white/10 bg-[#0b1023] p-5"
+          >
+            <h3 class="mb-4 text-lg font-semibold">
+              Search Blog
+            </h3>
+
+            <input
+              type="text"
+              placeholder="Search..."
+              class="w-full rounded-xl border border-white/10 bg-[#131a31] px-4 py-3 outline-none placeholder:text-white/30"
+            />
+          </div>
+
+          <!-- Categories -->
+          <div
+            class="rounded-2xl border border-white/10 bg-[#0b1023] p-5"
+          >
+            <h3 class="mb-5 text-lg font-semibold text-white">
+              Categories
+            </h3>
+
+            <div class="space-y-4">
+
+              <div
+                *ngFor="let category of categories"
+                class="flex items-center justify-between text-sm"
+              >
+                <span
+                  class="cursor-pointer text-white/70 transition hover:text-fuchsia-400"
+                >
+                  {{ category.name }}
+                </span>
+
+                <span class="text-white/40">
+                  ({{ category.count }})
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Popular Posts -->
+          <div
+            class="rounded-2xl border border-white/10 bg-[#0b1023] p-5"
+          >
+            <h3 class="mb-5 text-lg font-semibold text-white">
+              Popular Posts
+            </h3>
+
+            <div class="space-y-4">
+
+              <a
+                *ngFor="let post of popularPosts"
+                [routerLink]="['/blog', post.slug]"
+                class="flex items-center gap-3 rounded-xl p-2 transition hover:bg-white/5"
+              >
+                <img
+                  [src]="post.image"
+                  [alt]="post.title"
+                  class="h-16 w-16 rounded-xl border border-white/10 object-cover"
+                />
+                <div>
+                  <h4
+                    class="text-sm font-medium leading-5 text-white"
+                  >
+                    {{ post.title }}
+                  </h4>
+                  <p class="mt-1 text-xs text-white/45">
+                    {{ post.date }}
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

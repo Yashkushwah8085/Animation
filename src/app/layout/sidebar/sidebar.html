@@ -1,0 +1,158 @@
+<aside
+  class="flex h-screen w-[190px] flex-col border-r border-white/10 bg-[#050816] px-4 py-5 text-white shadow-[10px_0_30px_rgba(0,0,0,0.35)]"
+>
+  <nav class="mt-2 flex flex-col gap-2">
+    <a
+      *ngFor="let item of navItems"
+      [routerLink]="item.path"
+      routerLinkActive="bg-[#1b1430] text-white shadow-[0_0_0_1px_rgba(168,85,247,0.14),0_8px_20px_rgba(0,0,0,0.25)]"
+      [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+      class="group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/55 transition duration-200 hover:bg-white/5 hover:text-white"
+    >
+      <span
+        class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#0c1224] transition group-hover:border-white/15 group-hover:bg-white/5"
+      >
+        <ng-container [ngSwitch]="item.icon">
+
+          <!-- Home -->
+          <svg *ngSwitchCase="'home'" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+            <path
+              d="M4 11.5L12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5V21H5a1 1 0 0 1-1-1v-8.5Z"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <!-- About -->
+          <svg *ngSwitchCase="'about'" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+            <path
+              d="M12 4a3 3 0 1 0 0 6a3 3 0 0 0 0-6Z"
+              stroke="currentColor"
+              stroke-width="1.7"
+            />
+            <path
+              d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <!-- Services -->
+          <svg *ngSwitchCase="'services'" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+            <path
+              d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12 8v8M8 10l4 2.5L16 10"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <!-- Works -->
+          <svg *ngSwitchCase="'works'" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+            <path
+              d="M4 7a2 2 0 0 1 2-2h3l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <!-- Blog -->
+          <svg *ngSwitchCase="'blog'" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+            <path
+              d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"
+              stroke="currentColor"
+              stroke-width="1.7"
+            />
+            <path
+              d="M8.5 8h7M8.5 12h7M8.5 16h4.5"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <!-- Teams -->
+          <svg *ngSwitchCase="'teams'" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+            <path
+              d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle
+              cx="9"
+              cy="7"
+              r="3"
+              stroke="currentColor"
+              stroke-width="1.7"
+            />
+            <path
+              d="M22 21v-2a4 4 0 0 0-3-3.87"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+            <path
+              d="M16 3.13a4 4 0 0 1 0 7.75"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <!-- Contact -->
+          <svg *ngSwitchCase="'contact'" viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+            <path
+              d="M12 21a8 8 0 1 0-8-8"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+            <path
+              d="M4 17v4h4"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+        </ng-container>
+      </span>
+
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <div class="mt-auto pt-6">
+    <button
+      type="button"
+      class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-white/50 transition hover:bg-white/5 hover:text-white"
+    >
+      <span
+        class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#0c1224]"
+      >
+        <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4">
+          <path
+            d="M12 3v18M6.5 6.5A9 9 0 0 1 12 4a9 9 0 1 1-5.5 16.5"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
+      <span>Light Mode</span>
+    </button>
+  </div>
+</aside>

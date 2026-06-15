@@ -1,0 +1,103 @@
+<section class="min-h-screen bg-[#030712] text-white">
+  <div class="mx-auto max-w-6xl px-4 py-5 md:py-6">
+    <div
+      class="rounded-[22px] border border-white/10 bg-[#050816] px-4 py-5 shadow-[0_18px_60px_rgba(0,0,0,0.45)] md:px-6 md:py-6"
+    >
+      <ng-container *ngIf="project; else notFound">
+        <div class="text-center">
+          <h1 class="text-2xl font-bold tracking-tight md:text-3xl">
+            {{ project.title }}
+          </h1>
+
+          <div class="mt-2 flex items-center justify-center gap-2 text-sm text-white/45">
+            <a routerLink="/" class="transition hover:text-white">Home</a>
+            <span>›</span>
+            <a routerLink="/works" class="transition hover:text-white">Works</a>
+            <span>›</span>
+            <span class="text-white/75">Project Detail</span>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.75fr] lg:items-start">
+          <!-- Left image -->
+          <div>
+            <div
+              class="overflow-hidden rounded-[18px] border border-white/10 bg-[#0b1023] shadow-[0_16px_40px_rgba(0,0,0,0.35)]"
+            >
+              <img
+                [src]="project.mainImage"
+                [alt]="project.title"
+                class="h-[380px] w-full object-cover"
+              />
+            </div>
+
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <img
+                *ngFor="let thumb of project.thumbnails"
+                [src]="thumb"
+                [alt]="project.title"
+                class="h-20 w-full rounded-xl border border-white/10 object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Right details -->
+          <div class="pt-1">
+            <h2 class="text-2xl font-bold leading-tight text-white md:text-[28px]">
+              {{ project.title }}
+            </h2>
+
+            <p class="mt-2 text-sm text-white/50">
+              {{ project.category }}
+            </p>
+
+            <p class="mt-4 max-w-md text-sm leading-7 text-white/65">
+              {{ project.description }}
+            </p>
+
+            <div class="mt-6 space-y-4">
+              <div class="flex items-center">
+                <span class="w-24 text-sm font-semibold text-white">Client</span>
+                <span class="text-sm text-white/70">{{ project.client }}</span>
+              </div>
+
+              <div class="flex items-center">
+                <span class="w-24 text-sm font-semibold text-white">Duration</span>
+                <span class="text-sm text-white/70">{{ project.duration }}</span>
+              </div>
+
+              <div class="flex items-center">
+                <span class="w-24 text-sm font-semibold text-white">Category</span>
+                <span class="text-sm text-white/70">{{ project.category }}</span>
+              </div>
+
+              <div class="flex items-center">
+                <span class="w-24 text-sm font-semibold text-white">Year</span>
+                <span class="text-sm text-white/70">{{ project.year }}</span>
+              </div>
+            </div>
+
+            <a
+              routerLink="/contact"
+              class="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-3 text-sm font-medium text-white shadow-[0_10px_30px_rgba(168,85,247,0.35)] transition hover:scale-105"
+            >
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">
+                ▶
+              </span>
+              Watch Full Project
+            </a>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #notFound>
+        <div class="py-16 text-center">
+          <h2 class="text-2xl font-bold">Project not found</h2>
+          <a routerLink="/works" class="mt-4 inline-block text-violet-400 hover:text-violet-300">
+            Back to Works
+          </a>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</section>

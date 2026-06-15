@@ -1,0 +1,69 @@
+<section class="min-h-screen bg-[#030712] text-white">
+  <div class="mx-auto max-w-7xl px-4 py-6 md:py-8">
+    <div
+      class="rounded-[26px] border border-white/10 bg-[#050816] px-5 py-6 shadow-[0_18px_60px_rgba(0,0,0,0.45)] md:px-8 md:py-8"
+    >
+      <!-- Header -->
+      <div class="text-center">
+        <h1 class="text-3xl font-bold tracking-tight md:text-4xl">Our Services</h1>
+
+        <div class="mt-2 flex items-center justify-center gap-2 text-sm text-white/45">
+          <a routerLink="/" class="transition hover:text-white">Home</a>
+          <span>›</span>
+          <span class="text-white/75">Services</span>
+        </div>
+
+        <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/60 md:text-base">
+          From concept to final production, we offer end-to-end animation services.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <article
+          *ngFor="let item of services"
+          class="rounded-2xl border border-white/8 bg-[#0b1023] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.22)] transition hover:-translate-y-1 hover:border-white/15"
+        >
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-r text-sm font-bold text-white shadow-[0_0_18px_rgba(168,85,247,0.12)]"
+            [ngClass]="item.badgeClass"
+          >
+            {{ item.icon }}
+          </div>
+
+          <h3 class="mt-4 text-lg font-semibold text-white">
+            {{ item.title }}
+          </h3>
+
+          <p class="mt-2 text-sm leading-6 text-white/55">
+            {{ item.description }}
+          </p>
+        </article>
+      </div>
+
+      <!-- CTA -->
+      <div
+        class="relative mt-8 overflow-hidden rounded-[18px] border border-fuchsia-500/35 bg-[linear-gradient(90deg,rgba(76,29,149,0.55),rgba(88,28,135,0.45),rgba(17,24,39,0.9))] px-5 py-5 shadow-[0_10px_30px_rgba(168,85,247,0.12)] md:px-6 md:py-6"
+      >
+        <div class="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+          <div class="z-10">
+            <h2 class="text-lg font-bold md:text-2xl">
+              Start a project with Toonify
+            </h2>
+            <p class="mt-1 text-sm text-white/70 md:text-base">
+              Tell us about your idea and we’ll handle the rest.
+            </p>
+          </div>
+
+          
+
+          <img
+            src="\assets\images\img3.png"
+            alt="Service character"
+            class="absolute -bottom-4 right-3 h-28 w-auto object-contain md:-bottom-6 md:right-6 md:h-36"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

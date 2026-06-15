@@ -1,0 +1,140 @@
+<!-- <section class="min-h-screen bg-[#030712] text-white">
+  <div class="mx-auto max-w-7xl px-4 py-6 md:py-8">
+    <div
+      class="rounded-[26px] border border-white/10 bg-[#050816] px-5 py-6 shadow-[0_18px_60px_rgba(0,0,0,0.45)] md:px-8 md:py-8"
+    >
+      Header
+      <div class="text-center">
+        <h1 class="text-3xl font-bold tracking-tight md:text-4xl">Our Work</h1>
+
+        <div class="mt-2 flex items-center justify-center gap-2 text-sm text-white/45">
+          <a routerLink="/" class="transition hover:text-white">Home</a>
+          <span>›</span>
+          <span class="text-white/75">Works</span>
+        </div>
+      </div>
+
+      Filters
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 md:mt-8">
+        <button
+          *ngFor="let filter of filters"
+          type="button"
+          class="rounded-xl px-5 py-2.5 text-sm font-medium transition"
+          [ngClass]="
+            filter.active
+              ? 'bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white shadow-[0_0_22px_rgba(168,85,247,0.18)]'
+              : 'bg-white/5 text-white/65 hover:bg-white/10 hover:text-white'
+          "
+        >
+          {{ filter.label }}
+        </button>
+      </div>
+
+      Grid
+      <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <a
+          *ngFor="let work of works"
+          [routerLink]="['/works', work.slug]"
+          class="group block overflow-hidden rounded-[18px] border border-white/10 bg-[#0b1023] shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition hover:-translate-y-1 hover:border-white/20"
+        >
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img
+              [src]="work.image"
+              [alt]="work.title"
+              class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-[linear-gradient(to_top,rgba(3,7,18,0.88),transparent_50%)]"></div>
+          </div>
+
+          <div class="px-4 pb-4 pt-3">
+            <h3 class="text-sm font-semibold text-white md:text-base">
+              {{ work.title }}
+            </h3>
+            <p class="mt-1 text-xs text-white/50 md:text-sm">
+              {{ work.category }}
+            </p>
+          </div>
+        </a>
+      </div>
+
+      Load More
+      <div class="mt-8 flex justify-center">
+        <button
+          type="button"
+          class="rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-8 py-3 text-sm font-semibold text-white shadow-[0_0_22px_rgba(168,85,247,0.18)] transition hover:scale-105"
+        >
+          Load More
+        </button>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+<section class="min-h-screen bg-[#030712] text-white">
+  <div class="mx-auto max-w-7xl px-4 py-6 md:py-8">
+    <div
+      class="rounded-[26px] border border-white/10 bg-[#050816] px-5 py-6 shadow-[0_18px_60px_rgba(0,0,0,0.45)] md:px-8 md:py-8"
+    >
+      <div class="text-center">
+        <h1 class="text-3xl font-bold tracking-tight md:text-4xl">Our Work</h1>
+
+        <div class="mt-2 flex items-center justify-center gap-2 text-sm text-white/45">
+          <a routerLink="/" class="transition hover:text-white">Home</a>
+          <span>›</span>
+          <span class="text-white/75">Works</span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 md:mt-8">
+        <button
+          *ngFor="let filter of filters"
+          type="button"
+          class="rounded-xl px-5 py-2.5 text-sm font-medium transition"
+          [ngClass]="
+            filter.active
+              ? 'bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white shadow-[0_0_22px_rgba(168,85,247,0.18)]'
+              : 'bg-white/5 text-white/65 hover:bg-white/10 hover:text-white'
+          "
+        >
+          {{ filter.label }}
+        </button>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <a
+          *ngFor="let work of works"
+          [routerLink]="['/works', work.slug]"
+          class="group block overflow-hidden rounded-[18px] border border-white/10 bg-[#0b1023] shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition hover:-translate-y-1 hover:border-white/20"
+        >
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img
+              [src]="work.image"
+              [alt]="work.title"
+              class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-[linear-gradient(to_top,rgba(3,7,18,0.88),transparent_50%)]"></div>
+          </div>
+
+          <div class="px-4 pb-4 pt-3">
+            <h3 class="text-sm font-semibold text-white md:text-base">
+              {{ work.title }}
+            </h3>
+            <p class="mt-1 text-xs text-white/50 md:text-sm">
+              {{ work.category }}
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-8 flex justify-center">
+        <button
+          type="button"
+          class="rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-8 py-3 text-sm font-semibold text-white shadow-[0_0_22px_rgba(168,85,247,0.18)] transition hover:scale-105"
+        >
+          Load More
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
